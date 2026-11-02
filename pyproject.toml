@@ -1,0 +1,23 @@
+[build-system]
+requires = ["hatchling>=1.26,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "weiss-cli"
+version = "0.1.0"
+description = "Find the songs in your voice memos. Review the matches, then rename them."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = []
+
+[project.optional-dependencies]
+transcribe = ["mlx-whisper>=0.4,<0.5; sys_platform == 'darwin' and platform_machine == 'arm64'"]
+
+[project.scripts]
+weiss = "weiss.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/weiss"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src", "tests", "docs", "README.md", "pyproject.toml", "uv.lock", ".python-version"]
